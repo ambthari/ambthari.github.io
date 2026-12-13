@@ -50,56 +50,6 @@
       rel="stylesheet"
     />
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              arabic: ['"IBM Plex Sans Arabic"', "sans-serif"],
-            },
-            colors: {
-              ink: {
-                950: "#0c1117",
-                900: "#141b24",
-                700: "#3a4656",
-                500: "#6b7787",
-                300: "#b8c0cc",
-                100: "#e8ecf1",
-                50: "#f5f7fa",
-              },
-              accent: {
-                DEFAULT: "#1a5f6e",
-                soft: "#2a7a8c",
-                mist: "#d6eef2",
-              },
-            },
-            keyframes: {
-              rise: {
-                "0%": { opacity: "0", transform: "translateY(18px)" },
-                "100%": { opacity: "1", transform: "translateY(0)" },
-              },
-              fade: {
-                "0%": { opacity: "0" },
-                "100%": { opacity: "1" },
-              },
-              float: {
-                "0%, 100%": { transform: "translateY(0)" },
-                "50%": { transform: "translateY(-18px)" },
-              },
-            },
-            animation: {
-              rise: "rise 0.8s ease-out both",
-              "rise-delay": "rise 0.8s ease-out 0.15s both",
-              "rise-delay-2": "rise 0.8s ease-out 0.3s both",
-              "rise-delay-3": "rise 0.8s ease-out 0.45s both",
-              fade: "fade 1.2s ease-out both",
-              float: "float 3.2s ease-in-out infinite",
-            },
-          },
-        },
-      };
-    </script>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body class="font-arabic bg-ink-50 text-ink-900 antialiased">

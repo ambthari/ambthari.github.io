@@ -6,29 +6,34 @@
 
 ```
 ├── index.html              # الصفحة الرئيسية (نقطة الدخول)
-├── css/styles.css          # أنماط مخصصة فوق Tailwind
-├── js/main.js              # تفاعلات خفيفة (السنة، التمرير)
+├── css/input.css           # مصدر Tailwind + الأنماط المخصصة
+├── css/styles.css          # CSS المُبنى (يُرفع مع الموقع)
+├── js/main.js
 ├── images/
-│   └── Abdulmalik-Althari.png
+├── package.json
 └── README.md
 ```
 
 ## التشغيل محلياً
 
-افتح `index.html` في المتصفح، أو استخدم خادماً محلياً بسيطاً:
+```bash
+npm install
+npm run watch:css   # أثناء التطوير
+npx serve .
+```
+
+بعد تعديل الأصناف في HTML أو `css/input.css`:
 
 ```bash
-npx serve .
+npm run build:css
 ```
 
 ## النشر على GitHub Pages
 
-1. ادفع المستودع إلى GitHub (مثلاً `ambthari.github.io`)
+1. شغّل `npm run build:css` ثم ادفع المستودع (يتضمن `css/styles.css`)
 2. من إعدادات المستودع → **Pages** → المصدر: فرع `main` / المجلد `/ (root)`
 3. اربط النطاق المخصص `ambthari.com` من إعدادات Pages
 4. الموقع يظهر على: https://ambthari.com/
-
-لا حاجة لبناء أو خادم خلفي / الملفات ثابتة بالكامل.
 
 ## الحسابات الاجتماعية
 
@@ -44,6 +49,6 @@ npx serve .
 ## التقنيات
 
 - HTML دلالي مع دعم RTL و`lang="ar"`
-- Tailwind CSS عبر CDN
+- Tailwind CSS (CLI / ملف ثابت مُبنى)
 - خط IBM Plex Sans Arabic
 - JavaScript خفيف بدون إطار عمل
