@@ -35,13 +35,20 @@ npm run watch:css
 npx serve .
 ```
 
-بعد تغيير أصناف Tailwind أو `css/input.css`:
+قبل كل نشر:
 
 ```bash
-npm run build:css
+npm run build
 ```
 
-ثم ارفع `css/styles.css` مع بقية الملفات.
+هذا يحدّث:
+- `js/version.js` (رقم الإصدار + commit)
+- `css/styles.css`
+
+ثم ارفع الملفات. في تذييل الموقع يظهر مثلاً: `v1.1.0+a1b2c3d`
+
+للتحقق من النسخة الحية: انظر التذييل، أو في المصدر `<meta name="site-version">`، أو في الكونسول:
+`window.__SITE_VERSION__`
 
 ## النشر
 

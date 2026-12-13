@@ -10,6 +10,7 @@
     />
     <meta name="author" content="عبدالملك الثاري" />
     <meta name="robots" content="index, follow" />
+    <meta name="site-version" content="1.1.0" />
     <link rel="canonical" href="https://ambthari.com/" />
 
     <!-- Open Graph -->
@@ -339,10 +340,15 @@
         <p>
           © <span id="year"></span> عبدالملك الثاري
         </p>
-        <p class="text-ink-500" dir="ltr">ambthari.com</p>
+        <p class="text-ink-500" dir="ltr">
+          ambthari.com
+          <span class="mx-2 text-ink-700" aria-hidden="true">·</span>
+          <span id="deploy-version" title="Deploy version">v...</span>
+        </p>
       </div>
     </footer>
 
-    <script src="js/main.js" defer></script>
+    <script src="/js/version.js" defer></script>
+    <script src="/js/main.js" defer></script>
   </body>
 </html>
