@@ -2,6 +2,6 @@
 window.__SITE_VERSION__ = {
   "name": "ambthari.com",
   "version": "1.1.0",
-  "commit": "6ac8a58",
-  "builtAt": "2026-12-13T08:42:12.910Z"
+  "commit": "c4a9901",
+  "builtAt": "2026-12-13T08:45:25.307Z"
 };
