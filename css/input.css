@@ -100,7 +100,7 @@ html {
       rgba(12, 17, 23, 0.38) 62%,
       rgba(12, 17, 23, 0.18) 100%
     ),
-    url("../images/ksa.jpg");
+    url("/images/ksa.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

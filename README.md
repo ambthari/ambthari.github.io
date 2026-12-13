@@ -1,54 +1,61 @@
 # عبدالملك الثاري / ambthari.com
 
-موقع شخصي عربي بسيط واحترافي، جاهز للنشر على GitHub Pages.
+موقع شخصي عربي ثابت (static) / جاهز لـ GitHub Pages بدون خادم أو بناء على GitHub.
+
+## مهم لـ GitHub Pages
+
+GitHub Pages يخدم ملفات ثابتة فقط. لذلك:
+
+- لا يوجد backend
+- لا يوجد build على GitHub Actions مطلوب
+- ملف `css/styles.css` **مُبنى مسبقاً ومرفوع في المستودع**
+- `.nojekyll` يعطّل معالجة Jekyll
+
+ما يُنشر هو الملفات كما هي: HTML + CSS + JS + صور.
 
 ## البنية
 
 ```
-├── index.html              # الصفحة الرئيسية (نقطة الدخول)
-├── css/input.css           # مصدر Tailwind + الأنماط المخصصة
-├── css/styles.css          # CSS المُبنى (يُرفع مع الموقع)
+├── index.html          # نقطة الدخول
+├── .nojekyll           # مطلوب لصفحات static على Pages
+├── CNAME               # ambthari.com
+├── css/
+│   ├── input.css       # المصدر (للتطوير المحلي فقط)
+│   └── styles.css      # الملف النهائي الذي يقرأه الموقع
 ├── js/main.js
 ├── images/
-├── package.json
-└── README.md
+└── package.json        # للتطوير المحلي فقط (بناء CSS)
 ```
 
-## التشغيل محلياً
+## التطوير المحلي
 
 ```bash
 npm install
-npm run watch:css   # أثناء التطوير
+npm run watch:css
 npx serve .
 ```
 
-بعد تعديل الأصناف في HTML أو `css/input.css`:
+بعد تغيير أصناف Tailwind أو `css/input.css`:
 
 ```bash
 npm run build:css
 ```
 
-## النشر على GitHub Pages
+ثم ارفع `css/styles.css` مع بقية الملفات.
 
-1. شغّل `npm run build:css` ثم ادفع المستودع (يتضمن `css/styles.css`)
-2. من إعدادات المستودع → **Pages** → المصدر: فرع `main` / المجلد `/ (root)`
-3. اربط النطاق المخصص `ambthari.com` من إعدادات Pages
-4. الموقع يظهر على: https://ambthari.com/
+## النشر
+
+1. من إعدادات المستودع → **Pages** → Deploy from branch → `main` / `/ (root)`
+2. Custom domain: `ambthari.com` + **Enforce HTTPS**
+3. `git push origin main`
+
+الموقع: https://ambthari.com
 
 ## الحسابات الاجتماعية
 
-جميع الروابط تستخدم الاسم `ambthari`:
-
-| المنصة   | الرابط                                      |
-|----------|---------------------------------------------|
-| X        | https://x.com/ambthari                      |
-| إنستغرام | https://www.instagram.com/ambthari          |
-| تيك توك  | https://www.tiktok.com/@ambthari            |
-| لينكدإن  | https://www.linkedin.com/in/ambthari        |
-
-## التقنيات
-
-- HTML دلالي مع دعم RTL و`lang="ar"`
-- Tailwind CSS (CLI / ملف ثابت مُبنى)
-- خط IBM Plex Sans Arabic
-- JavaScript خفيف بدون إطار عمل
+| المنصة   | الرابط                             |
+|----------|-------------------------------------|
+| X        | https://x.com/ambthari              |
+| إنستغرام | https://www.instagram.com/ambthari  |
+| تيك توك  | https://www.tiktok.com/@ambthari    |
+| لينكدإن  | https://www.linkedin.com/in/ambthari|
