@@ -1,0 +1,161 @@
+/* Custom layer on top of Tailwind / atmosphere, portrait, social links */
+
+:root {
+  --ink-950: #0c1117;
+  --ink-900: #141b24;
+  --accent: #1a5f6e;
+  --accent-soft: #2a7a8c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Soft mist + subtle grain / avoids flat single-color background */
+.hero-atmosphere {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      900px 520px at 85% 20%,
+      rgba(26, 95, 110, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 480px at 10% 80%,
+      rgba(20, 27, 36, 0.06),
+      transparent 55%
+    ),
+    linear-gradient(
+      165deg,
+      #f5f7fa 0%,
+      #eef2f6 42%,
+      #e4ebf0 100%
+    );
+}
+
+.hero-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: soft-light;
+}
+
+/* Square portrait with soft glow + float motion */
+.portrait-frame {
+  isolation: isolate;
+}
+
+.portrait-frame img {
+  border-radius: 1.25rem 1.25rem 2.5rem 2.5rem;
+  box-shadow:
+    0 0 0 1px rgba(20, 27, 36, 0.06),
+    0 28px 60px -24px rgba(12, 17, 23, 0.45);
+}
+
+.portrait-glow {
+  position: absolute;
+  inset: 12% -8% -8% -8%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(42, 122, 140, 0.28),
+    transparent 72%
+  );
+  filter: blur(8px);
+}
+
+@media (min-width: 1024px) {
+  .portrait-frame img {
+    border-radius: 1.5rem 1.5rem 3rem 3rem;
+  }
+}
+
+/* Social links / interactive rows, not decorative cards */
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 1.1rem 1.15rem;
+  border-radius: 1rem;
+  border: 1px solid transparent;
+  border-bottom-color: #e8ecf1;
+  background: transparent;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  background: #f5f7fa;
+  border-color: #d6eef2;
+  outline: none;
+}
+
+.social-link:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent);
+}
+
+.social-link:active {
+  transform: scale(0.985);
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  background: var(--ink-900);
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+
+.social-link:hover .social-icon,
+.social-link:focus-visible .social-icon {
+  background: var(--accent);
+}
+
+.social-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.social-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-950);
+}
+
+.social-handle {
+  font-size: 0.8rem;
+  color: #6b7787;
+  letter-spacing: 0.02em;
+}
+
