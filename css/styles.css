@@ -25,38 +25,24 @@ html {
   }
 }
 
-/* Soft mist + subtle grain / avoids flat single-color background */
+/* Hero: Riyadh skyline with dark fade at bottom → transparent at top */
 .hero-atmosphere {
   pointer-events: none;
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(
-      900px 520px at 85% 20%,
-      rgba(26, 95, 110, 0.12),
-      transparent 60%
-    ),
-    radial-gradient(
-      700px 480px at 10% 80%,
-      rgba(20, 27, 36, 0.06),
-      transparent 55%
-    ),
+  background-color: #0c1117;
+  background-image:
     linear-gradient(
-      165deg,
-      #f5f7fa 0%,
-      #eef2f6 42%,
-      #e4ebf0 100%
-    );
-}
-
-.hero-atmosphere::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.35;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  mix-blend-mode: soft-light;
+      to top,
+      rgba(12, 17, 23, 0.94) 0%,
+      rgba(12, 17, 23, 0.72) 32%,
+      rgba(12, 17, 23, 0.28) 62%,
+      transparent 100%
+    ),
+    url("../images/ksa.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 /* Square portrait with soft glow + float motion */
@@ -67,8 +53,8 @@ html {
 .portrait-frame img {
   border-radius: 1.25rem 1.25rem 2.5rem 2.5rem;
   box-shadow:
-    0 0 0 1px rgba(20, 27, 36, 0.06),
-    0 28px 60px -24px rgba(12, 17, 23, 0.45);
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 28px 60px -20px rgba(0, 0, 0, 0.65);
 }
 
 .portrait-glow {
@@ -78,7 +64,7 @@ html {
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    rgba(42, 122, 140, 0.28),
+    rgba(255, 255, 255, 0.18),
     transparent 72%
   );
   filter: blur(8px);
@@ -157,5 +143,95 @@ html {
   font-size: 0.8rem;
   color: #6b7787;
   letter-spacing: 0.02em;
+}
+
+/* Article link / interactive row */
+.article-link {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+  padding: 0.25rem;
+  border-radius: 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.article-link:hover,
+.article-link:focus-visible {
+  background: #ffffff;
+  outline: none;
+}
+
+.article-link:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent);
+}
+
+.article-cover {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0.85rem;
+}
+
+.article-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0 0.35rem 0.5rem;
+}
+
+.article-meta {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent-soft);
+}
+
+.article-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink-950);
+}
+
+.article-excerpt {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #6b7787;
+}
+
+.article-cta {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: color 0.2s ease;
+}
+
+.article-link:hover .article-cta,
+.article-link:focus-visible .article-cta {
+  color: var(--ink-900);
+}
+
+@media (min-width: 640px) {
+  .article-link {
+    grid-template-columns: minmax(11rem, 15rem) 1fr;
+    gap: 1.5rem;
+    padding: 0.75rem;
+  }
+
+  .article-cover {
+    aspect-ratio: 1 / 1;
+    height: 100%;
+    min-height: 9.5rem;
+  }
+
+  .article-body {
+    padding: 0.35rem 0.25rem 0.35rem 0;
+  }
+
+  .article-title {
+    font-size: 1.35rem;
+  }
 }
 
