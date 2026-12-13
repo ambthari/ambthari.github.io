@@ -80,7 +80,7 @@ html {
   }
 }
 
-/* Hero: Riyadh skyline with dark fade at bottom → transparent at top */
+/* Hero: Riyadh skyline / dark bottom → clearer top, with text-side veil */
 .hero-atmosphere {
   pointer-events: none;
   position: absolute;
@@ -88,16 +88,26 @@ html {
   background-color: #0c1117;
   background-image:
     linear-gradient(
+      to left,
+      rgba(12, 17, 23, 0.62) 0%,
+      rgba(12, 17, 23, 0.28) 45%,
+      transparent 72%
+    ),
+    linear-gradient(
       to top,
       rgba(12, 17, 23, 0.94) 0%,
-      rgba(12, 17, 23, 0.72) 32%,
-      rgba(12, 17, 23, 0.28) 62%,
-      transparent 100%
+      rgba(12, 17, 23, 0.7) 34%,
+      rgba(12, 17, 23, 0.38) 62%,
+      rgba(12, 17, 23, 0.18) 100%
     ),
     url("../images/ksa.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+#top .order-2 {
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55);
 }
 
 /* Square portrait with soft glow + float motion */
