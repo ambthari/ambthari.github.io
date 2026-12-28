@@ -9,7 +9,7 @@
   const info = window.__SITE_VERSION__;
 
   if (versionEl && info) {
-    const label = `v${info.version}+${info.commit}`;
+    const label = `v${info.version}`;
     versionEl.textContent = label;
     versionEl.title = `Built ${info.builtAt}`;
     if (meta) meta.setAttribute("content", label);
